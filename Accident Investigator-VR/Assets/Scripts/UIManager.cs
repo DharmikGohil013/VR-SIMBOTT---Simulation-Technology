@@ -1,46 +1,48 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 namespace VRSim.AccidentInvestigation
 {
     /// <summary>
-    /// Canvas UI Manager controlling HUD progress, evidence inspection card, final report modal,
-    /// warning modals, and result screens.
+    /// Canvas UI Manager supporting TextMeshPro (TMP_Text & TMP_Dropdown) as well as legacy UI.
+    /// Controls HUD progress, evidence inspection card, final report dropdown modal, warning modal, and result modal.
     /// </summary>
     public class UIManager : MonoBehaviour
     {
         public static UIManager Instance { get; private set; }
 
-        [Header("HUD Elements")]
+        [Header("HUD Elements (TextMeshPro Supported)")]
         [Tooltip("Text displaying evidence progress (e.g. Evidence: 3 / 5).")]
-        public Text progressText;
+        public TMP_Text progressText;
         [Tooltip("Text displaying controls and current instructions.")]
-        public Text instructionText;
+        public TMP_Text instructionText;
         [Tooltip("Button to open the final report modal.")]
         public Button openReportButton;
 
         [Header("Evidence Inspection Card Modal")]
         public GameObject evidenceModalPanel;
-        public Text evidenceModalTitle;
-        public Text evidenceModalDescription;
-        public Text evidenceModalStatus;
+        public TMP_Text evidenceModalTitle;
+        public TMP_Text evidenceModalDescription;
+        public TMP_Text evidenceModalStatus;
         public Button closeEvidenceModalButton;
 
-        [Header("Final Report Modal")]
+        [Header("Final Report Modal (TextMeshPro Supported)")]
         public GameObject finalReportPanel;
-        public Dropdown causeDropdown;
+        public TMP_Dropdown causeDropdown;
         public Button submitReportButton;
         public Button cancelReportButton;
 
         [Header("Result / Feedback Modal")]
         public GameObject resultModalPanel;
-        public Text resultModalTitle;
-        public Text resultModalDescription;
+        public TMP_Text resultModalTitle;
+        public TMP_Text resultModalDescription;
         public Button retryOrCloseResultButton;
 
         [Header("Warning Alert Modal")]
         public GameObject warningModalPanel;
-        public Text warningModalText;
+        public TMP_Text warningModalText;
         public Button closeWarningButton;
 
         private void Awake()
@@ -62,7 +64,7 @@ namespace VRSim.AccidentInvestigation
 
             if (instructionText != null)
             {
-                instructionText.text = "Controls: WASD (Move) | Q/E (Down/Up) | Right-Click + Drag (Look Around) | Left-Click (Interact)";
+                instructionText.text = "WASD: Move | Q/E: Elevation | Mouse: Look | Left-Click: Inspect";
             }
         }
 
@@ -110,11 +112,11 @@ namespace VRSim.AccidentInvestigation
         {
             if (finalReportPanel != null)
             {
-                // Populate dropdown if causes are specified in manager
+                // Populate TMP dropdown if causes are specified in manager
                 if (causeDropdown != null && InvestigationManager.Instance != null)
                 {
                     causeDropdown.ClearOptions();
-                    var options = new System.Collections.Generic.List<string>(InvestigationManager.Instance.causeOptions);
+                    List<string> options = new List<string>(InvestigationManager.Instance.causeOptions);
                     causeDropdown.AddOptions(options);
                 }
 
